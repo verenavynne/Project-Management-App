@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wicked-green: #1B4332;
+  --color-wicked-green-light: #2D6A4F;
+  --color-wicked-green-mid: #40916C;
+  --color-wicked-pink: #F4A7B9;
+  --color-wicked-pink-light: #FADADD;
+  --color-wicked-pink-deep: #E8728A;
+  --color-wicked-cream: #FFF5F7;
+}
+
+body {
+  background: linear-gradient(to bottom right, white, color-mix(in srgb, #F4A7B9 40%, transparent));
+}
+
+dialog {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.25s ease, transform 0.25s ease, display 0.25s ease allow-discrete;
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0);
+  transition: background 0.25s ease, display 0.25s ease allow-discrete;
+}
+
+dialog[open]::backdrop {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+@starting-style {
+  dialog[open]::backdrop {
+    background: rgba(0, 0, 0, 0);
+  }
+}
